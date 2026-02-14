@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Finance Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+<div class="jarvis-bg"></div>
+
+<div class="container">
+
+    <h1 class="title">JARVIS FINANCE SYSTEM</h1>
+
+    <!-- Form -->
+    <div class="card form-card">
+        <form action="/add" method="post" class="expense-form">
+            <input name="title" placeholder="Transaction Title" required>
+            <input name="amount" type="number" placeholder="Amount ₹" required>
+            <input name="category" placeholder="Category" required>
+
+            <select name="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-grid">
+        <div class="card summary-card">
+            <h3>Total Expense</h3>
+            <h1 class="counter">₹ {{ total_expense }}</h1>
+        </div>
+
+        <div class="card summary-card">
+            <h3>Total Income</h3>
+            <h1 class="counter">₹ {{ total_income }}</h1>
+        </div>
+
+        <div class="card summary-card">
+            <h3>Savings</h3>
+            <h1 class="counter">₹ {{ savings }}</h1>
+        </div>
+    </div>
+<div class="history-section">
+    <a href="/history">
+        <button class="history-btn">History</button>
+    </a>
+</div>
+
+    <!-- Analyze Button -->
+    <div class="analyze-section">
+        <button id="analyzeBtn" class="analyze-btn">Analyze</button>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-grid">
+        <div class="card"><canvas id="barChart"></canvas></div>
+        <div class="card"><canvas id="lineChart"></canvas></div>
+        <div class="card"><canvas id="pieChart"></canvas></div>
+    </div>
+
+</div>
+
+<script>
+const categoryData = {{ category_data | default({}) | tojson }};
+</script>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction History</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+<div class="jarvis-bg"></div>
+
+<div class="container">
+
+    <h1 class="title">Transaction History</h1>
+
+    <div class="card">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.title }}</td>
+                    <td>₹ {{ r.amount }}</td>
+                    <td>{{ r.category }}</td>
+                    <td class="{{ r.type }}">{{ r.type }}</td>
+                    <td>{{ r.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="text-align:center;">
+        <a href="/">
+            <button class="analyze-btn">Back</button>
+        </a>
+    </div>
+
+</div>
+
+<script>
+gsap.from("tr", {
+    opacity: 0,
+    y: 20,
+    duration: 0.6,
+    stagger: 0.05
+});
+</script>
+
+</body>
+</html>
